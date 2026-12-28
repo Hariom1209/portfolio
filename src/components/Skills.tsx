@@ -1,92 +1,36 @@
+import { Badge } from "@/components/ui/badge";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Code, Database, Globe, FileText } from "lucide-react";
+const skillGroups = [
+  { title: "Languages", skills: ["Python", "JavaScript", "SQL"] },
+  { title: "Frontend", skills: ["HTML", "CSS", "React.js"] },
+  { title: "Backend", skills: ["Django", "Flask", "FastAPI", "REST API basics"] },
+  { title: "Databases", skills: ["MySQL", "SQLite"] },
+  { title: "AI/ML", skills: ["Machine Learning basics", "NLP (TF-IDF)", "scikit-learn", "pandas", "NumPy", "Prompt Engineering"] },
+  { title: "Tools", skills: ["Git", "GitHub", "VS Code", "Postman", "Pytest"] },
+  { title: "Support", skills: ["Application support", "CRM", "Troubleshooting", "Debugging", "LAN/WAN", "TCP/IP", "DNS", "DHCP", "Windows", "Basic Linux"] },
+];
 
-const Skills = () => {
-  const skillCategories = [
-    {
-      title: "Programming Languages",
-      icon: Code,
-      skills: [
-        { name: "Java", level: 85 },
-        { name: "Python", level: 80 },
-        { name: "C++", level: 75 },
-        { name: "C", level: 70 }
-      ],
-    },
-    {
-      title: "Web Technologies",
-      icon: Globe,
-      skills: [
-        { name: "HTML/CSS", level: 90 },
-        { name: "JavaScript", level: 80 },
-        { name: "PHP", level: 75 },
-        { name: "MySQL", level: 70 }
-      ],
-    },
-    {
-      title: "Database & Backend",
-      icon: Database,
-      skills: [
-        { name: "MySQL", level: 70 },
-        { name: "PHP", level: 75 },
-        { name: "Database Design", level: 65 },
-        { name: "API Development", level: 60 }
-      ],
-    },
-    {
-      title: "Other Tools",
-      icon: FileText,
-      skills: [
-        { name: "Microsoft Excel", level: 85 },
-        { name: "Word", level: 85 },
-        { name: "PowerPoint", level: 80 },
-        { name: "Git", level: 70 }
-      ],
-    },
-  ];
-
-  return (
-    <section id="skills" className="py-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Skills & Expertise</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Technical proficiencies developed through academic projects and practical experience
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {skillCategories.map((category, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
-              <CardHeader className="text-center">
-                <category.icon className="h-12 w-12 mx-auto mb-4 text-primary" />
-                <CardTitle className="text-lg">{category.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {category.skills.map((skill, skillIndex) => (
-                    <div key={skillIndex}>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="text-sm font-medium">{skill.name}</span>
-                        <span className="text-sm text-muted-foreground">{skill.level}%</span>
-                      </div>
-                      <div className="w-full bg-muted rounded-full h-2">
-                        <div 
-                          className="bg-primary h-2 rounded-full transition-all duration-300"
-                          style={{ width: `${skill.level}%` }}
-                        ></div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+const Skills = () => (
+  <section id="skills" className="scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <div className="mx-auto max-w-6xl">
+      <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Skills</p>
+      <h2 className="mb-10 text-3xl font-bold tracking-tight sm:text-4xl">Skills</h2>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {skillGroups.map((group) => (
+          <article key={group.title} className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40">
+            <h3 className="mb-5 text-lg font-semibold">{group.title}</h3>
+            <div className="flex flex-wrap gap-2">
+              {group.skills.map((skill) => (
+                <Badge key={skill} variant="secondary" className="rounded-full px-3 py-1 font-normal">
+                  {skill}
+                </Badge>
+              ))}
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Skills;
